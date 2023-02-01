@@ -1,11 +1,14 @@
 <br>
 
 # 1일차
+
 * 팀 회의
+
     - DB schema 설계
     - BE Model 구현
     - Table 생성
     - Rest API router path 설계
+
 <br><br><br><br>
 ## DB Schema
 ![image](https://user-images.githubusercontent.com/112533540/215982683-7de918b5-2259-4241-b749-83b6c2d3f5cc.png)
@@ -14,14 +17,83 @@
 
 ###  - Front -
 
-** Index **
+**Index**
 ```
-
+path : "GET /"          MainPage
+path : "GET /socket"    채팅방 입장
+path : "USE /user"      유저 관련 요청 라우터 실행 라우터
+path : "USE /board"     보드 관련 요청 라우터 실행 라우터
 ```
+<br><br>
 **User**
+```
+path: "GET /signup"     회원가입 페이지 렌더 라우터
+path: "POST /signup"    회원가입 요청/ 완료후 welcome page redirect
+path: "GET /welcome"    회원가입 후 웰컴 페이지 렌더 라우터. 회원(아이디 닉네임 이름 등) 표시
+path: "GET /signin"     로그인 페이지 렌더 라우터
+path: "GET /profile"    회원프로필 페이지 렌더 라우터
+path: "GET /modify"     회원정보 수정 페이지 렌더 라우터
+path: "POST /modify"    회원정보 수정 요청
+```
+<br><br>
 
+**Board**
+```
+path: "GET /:id"        블로그 메인 페이지 렌더/ id는 내 블로그 이름
+path: "GET /:id/:idx"   블로그 글 불러오기 / idx는 글의 번호
+path: "POST /"          글 작성 라우터
+path: "PUT /:id/:idx"   글 수정 라우터
+path: "DELETE /:id/:idx 글 삭제 라우터
+
+path: "POST /:id/:idx/comment"        댓글 작성 라우터
+path: "PUT /:id/:idx/comment/:cid"    댓글 수정 라우터/ cid: 댓글 번호
+path: "DELETE /:id/:idx/comment/:cid" 댓글 삭제 라우터
+
+path: "POST /:id/:idx/liked"           좋아요 증감 라우터/ 한번더 클릭시 좋아요 취소
+```
+<br><br><br>
+
+### - BACK -
+
+**Index**
+```
+path: "USE /users"    user라우터 실행 라우터
+path: "USE /auths"    auth라우터 실행 라우터
+path: "USE /boards"   board라우터 실행 라우터
 ```
 
+<br><br>
+
+**User**
 ```
+path: "POST /"                유저 회원가입 
+path: "POST /usercheck"       유저 가입시 중복가입 확인 
+path: "GET /me"               유저 프로필 정보 조회
+path: "PUT /"                 유저 회원정보 수정
+path: "/single"               프로필 사진 업로드 라우터
+```
+<br><br>
 
+**Board**
+```
+path: "GET /"                      전체 게시글 GET 라우터
+path: "GET /:id"                   하나 게시글 GET 라우터/ id는 게시글id
+path: "POST /"                     게시글 작성 POST 라우터
+path: "POST /array"                게시글 사진 업로드 라우터
 
+path: "PUT /:id"                   하나 게시글 수정 라우터
+path: "DELETE /:id"                게시글 삭제 라우터
+
+path: "POST /:id/comment"          댓글 작성 라우터
+path: "PUT /:id/comment/:idx"      댓글 수정 라우터
+path: "DELETE /:id/comment/:idx"   댓글 삭제 라우터
+
+path: "POST /:id/likes"            좋아요 증가 라우터
+path: "DELETE /:id/likes"          좋아요 감소 라우터 ( 좋아요 다시 누를시 취소/ 좋아요가 이미 있다면 Delete로 요청이 옴. )
+```
+<br><br>
+
+**auth**
+```
+path: "POST /"     로그인 요청 라우터
+```
